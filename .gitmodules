@@ -1,0 +1,3 @@
+[submodule "linux-deepcomputing/source"]
+	path = linux-deepcomputing/source
+	url = https://github.com/DC-DeepComputing/DC-linux.git

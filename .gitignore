@@ -1,0 +1,16 @@
+# Build artifacts
+*/results/*.deb
+*.buildinfo
+*.changes
+*/.build-stamp
+
+# Repository directory
+/repo/
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# Keep results directories themselves
+!results/
