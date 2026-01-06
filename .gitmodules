@@ -1,3 +1,7 @@
 [submodule "linux-deepcomputing/source"]
 	path = linux-deepcomputing/source
 	url = https://github.com/DC-DeepComputing/DC-linux.git
+[submodule "start-os/source"]
+	path = start-os/source
+	url = https://github.com/Start9Labs/start-os.git
+	branch = feature/start-tunnel

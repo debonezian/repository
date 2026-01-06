@@ -16,20 +16,27 @@ RESULTS_DIR="${SCRIPT_DIR}/results"
 BUILD_DIR="/build"
 DOCKER_IMAGE="linux-deepcomputing-builder"
 
+# Detect if running in a TTY
+if [ -t 0 ]; then
+    USE_TTY="-it"
+else
+    USE_TTY=""
+fi
+
 # Architecture settings
 ARCH="riscv"
 CROSS_COMPILE="riscv64-linux-gnu-"
 
 log_info() {
-    echo -e "${GREEN}[INFO]${NC} $1"
+    echo -e "${GREEN}[INFO]${NC} $1" >&2
 }
 
 log_warn() {
-    echo -e "${YELLOW}[WARN]${NC} $1"
+    echo -e "${YELLOW}[WARN]${NC} $1" >&2
 }
 
 log_error() {
-    echo -e "${RED}[ERROR]${NC} $1"
+    echo -e "${RED}[ERROR]${NC} $1" >&2
 }
 
 # Check if running inside Docker
@@ -50,7 +57,7 @@ run_in_docker() {
     # Create results directory if it doesn't exist
     mkdir -p "${RESULTS_DIR}"
 
-    docker run --rm \
+    docker run --rm ${USE_TTY} \
         -v "${SOURCE_DIR}:${BUILD_DIR}/source:rw" \
         -v "${RESULTS_DIR}:${BUILD_DIR}/results:rw" \
         -v "${SCRIPT_DIR}/build.sh:${BUILD_DIR}/build.sh:ro" \

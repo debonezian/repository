@@ -24,15 +24,15 @@ REPO_DIR="${SCRIPT_DIR}/repo"
 DISTS_DIR="${REPO_DIR}/dists"
 
 log_info() {
-    echo -e "${GREEN}[INFO]${NC} $1"
+    echo -e "${GREEN}[INFO]${NC} $1" >&2
 }
 
 log_warn() {
-    echo -e "${YELLOW}[WARN]${NC} $1"
+    echo -e "${YELLOW}[WARN]${NC} $1" >&2
 }
 
 log_error() {
-    echo -e "${RED}[ERROR]${NC} $1"
+    echo -e "${RED}[ERROR]${NC} $1" >&2
 }
 
 # Check if GPG is available
@@ -52,9 +52,8 @@ get_gpg_key() {
 
     # List available GPG keys
     log_info "Available GPG keys:"
-    gpg --list-secret-keys --keyid-format LONG
+    >&2 gpg --list-secret-keys --keyid-format LONG
 
-    echo ""
     log_info "Enter the GPG key ID to use (or press Enter to create a new key):"
     read -r key_id
 
@@ -97,14 +96,14 @@ sign_release() {
     log_info "Signing Release file..."
 
     # Create detached signature (Release.gpg)
-    gpg --default-key "$key_id" \
+    gpg -u "$key_id" \
         --armor \
         --detach-sign \
         --output "${release_file}.gpg" \
         "$release_file"
 
     # Create inline signature (InRelease)
-    gpg --default-key "$key_id" \
+    gpg -u "$key_id" \
         --armor \
         --clearsign \
         --output "${DISTS_DIR}/${REPO_CODENAME}/InRelease" \

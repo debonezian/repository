@@ -1,0 +1,8 @@
+--- a/deps/v8/src/execution/riscv/simulator-riscv.h
++++ b/deps/v8/src/execution/riscv/simulator-riscv.h
+@@ -536,2 +536,5 @@
+   uintptr_t StackLimit(uintptr_t c_limit) const;
++
++  static constexpr int JSStackLimitMargin() { return kAdditionalStackMargin; }
++
+   uintptr_t StackBase() const;
